@@ -36,3 +36,5 @@ overrides:
 permissions:
   dotenv:
     skills: true
+skills:
+  dirs: []
