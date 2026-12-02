@@ -8,12 +8,14 @@ export function useHash(defaultHash : string) {
         const currentScrollY = window.scrollY;
         window.location.hash = newHash;
         window.scrollTo(0, currentScrollY);
+        window.dispatchEvent(new Event("hashchange"));
     }
 
     useEffect(() => {
         const effective = window.location.hash.slice(1) || defaultHash
         if (effective) {
             history.replaceState(history.state, "", `#${effective}`)
+            window.dispatchEvent(new Event("hashchange"))
         }
         setHash(effective)
 
